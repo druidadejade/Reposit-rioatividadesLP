@@ -150,14 +150,12 @@ public class MeuSistemaGerenciaDeBalls implements SistemaGerenciaDeBalls {
         if (!cadastrou) {
             throw new AtletaNaoExisteException("Não existe atleta com o código " + codigoAtleta);
         }
-    }//… Outros métodos da classe
 
 
 }
 
-/**
- * Sistema para gerenciar competidors de um baile
- */
+//Sistema para gerenciar competidors de um baile
+
 public interface SistemaGerenciaDeBalls {
     /**
      * Adiciona um novo competidor no conjunto de competidores gerenciados pelo sistema.
