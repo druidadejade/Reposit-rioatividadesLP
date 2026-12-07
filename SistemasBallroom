@@ -49,3 +49,148 @@ public class Competidor {
     }
 
 }
+
+public class CompetidorNaoExisteException extends Exception{
+
+    public CompetidorNaoExisteException(String mensagem){
+        super(mensagem);
+    }
+
+    public CompetidorNaoExisteException(){
+        super("Erro: Competidor não existe");
+    }
+}
+
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.FileWriter;
+import java.io.IOException;
+import java.util.LinkedList;
+import java.util.List;
+import java.io.FileReader;
+
+public class GravadorDeCompetidor {
+
+    public static final String NOME_ARQUIVO_COMPETIDORES_DEFAULT = "competidores.txt";
+
+    private String nomeArquivoCompetidores;
+
+    public GravadorDeCompetidores(String nomeArquivo){
+        this.nomeArquivoCompetidores= nomeArquivo;
+    }
+
+    public GravadorDeCompetidores(){
+        this(NOME_ARQUIVO_COMPETIDORES_DEFAULT);
+    }
+
+    public List<Competidor> recuperarCompetidores() throws IOException {
+        List<Competidor> competidores = new LinkedList<>();
+        BufferedReader leitor = null;
+        try {
+            leitor = new BufferedReader(new FileReader(this.nomeArquivoCompetidores));
+            boolean terminou = false;
+            while (!terminou){
+                String linhaLida = leitor.readLine();
+                if (linhaLida!=null) {
+                    String[] dados = linhaLida.split("###");
+                    String nomeCompetidor = dados[0];
+                    String CasaCompetidor = (dados[1]);
+                    Competidor competidor = new Competidor(nomeCompetidor, CasaCompetidor, new LinkedList<>());
+                    competodores.add(competidor);
+                } else {
+                    terminou = true;
+                }
+            }
+            return competidores;
+        } finally{
+            if (leitor!=null){
+                leitor.close();
+            }
+        }
+    }
+
+    public void gravarCompetidores(List<Competidor> competidorea)
+        throws IOException {
+        BufferedWriter escritor = null;
+        try {
+            escritor = new BufferedWriter(new FileWriter(this.nomeArquivoCompetidores));
+            for (Competidor a: competidores){
+                escritor.write(a.getnome()+"###"+a.getCasa()+"\n");
+            }
+        } finally {
+            if (escritor!=null){
+                escritor.close();
+            }
+        }
+
+    }
+
+
+}
+
+
+import java.util.ArrayList;
+import java.util.List;
+public class MeuSistemaGerenciaDeBalls implements SistemaGerenciaDeBalls {
+    private List<Competidor> competidores;
+
+    public MeuSistemaGerenciaDeBalls() {
+        this.competidores = new ArrayList<>();
+    }
+
+    public void cadastrarCompetidor(String nomeCompetidor, String Casa, List<cidadeestado> cidadeestado) {
+
+        //TODO
+    }
+
+    public void cadastrarCEPdeCompetidor(String nomeCompetidor, cidadeestado cep)
+            throws CompetidorNaoExisteException{
+        boolean cadastrou = false;
+        for (Competidor a : this.competidores) {
+            if (a.getNome().equals(nomeCompetidor) and a.getCasa().equals(Casa)) {
+                a.cadastracidadeestado(cep);
+                cadastrou = true;
+                break;
+            }
+        }
+        if (!cadastrou) {
+            throw new AtletaNaoExisteException("Não existe atleta com o código " + codigoAtleta);
+        }
+    }//… Outros métodos da classe
+
+
+}
+
+import java.util.List;
+
+/**
+ * Sistema para gerenciar competidors de um baile
+ */
+public interface SistemaGerenciaDeBalls {
+    /**
+     * Adiciona um novo competidor no conjunto de competidores gerenciados pelo sistema.
+     * @param nomeCompetidor O nome do competidor a cadastrar
+     * @param casa A casa do novo atleta a cadastrar
+     * @param cidadeestado A lista da cidade e estado do competidor sendo cadastrado.
+     */
+    public void cadastraraCompetidor(String nomeCompetidor, String Casa, List<cidadeestado> cidadeestado);
+public void cadastrarCEPDeAtleta(String nomeCompetidor, String Casa, cidadeestadl cep)
+            throws CompetidorNaoExisteException;
+    
+
+public class cidadeestado {
+    private String cidade;
+    private String estado;
+
+    public cidadeestado(String cidade, String estado) {
+        this.cidade = cidade;
+        this.estado = eatado;
+}
+
+    public String toString(){
+        return "("+this.cidade+") "+ this.estado;
+    }
+
+}
+
+
