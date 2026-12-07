@@ -3,32 +3,32 @@
 import java.util.List;
 import java.util.Objects;
 
-public class Atleta {
-    private String codigo;
-    private int idade;
-    private List<Telefone> telefones;
-    private boolean ehDiabetico;
+public class Competidor {
+    private String nome;
+    private String Casa;
+    private List<cidadeestado> cidadeestado;
+    private boolean 10ouchop;
 
 
-    public void setEhDiabetico(boolean ehDiabetico){
-        this.ehDiabetico = ehDiabetico;
+    public void set10ouchop(boolean ehDiabetico){
+        this.10ouchop = 10ouchop;
     }
 
-    public boolean ehDiabetico(){
+    public boolean 10ouchop(){
         return ehDiabetico;
     }
 
-    public Atleta(String codigo, int idade, List<Telefone> telefones) {
-        this.codigo = codigo;
-        this.idade = idade;
-        this.telefones = telefones;
+    public Atleta(String nome, String Casa, List<cidadeestado> cidadeestado) {
+        this.nome = nome;
+        this.Casa = Casa;
+        this.cidadeestado = cidadeestado;
     } //… outros métodos da classe
 
     @Override
     public boolean equals(Object o) {
         if (o == null || getClass() != o.getClass()) return false;
-        Atleta atleta = (Atleta) o;
-        return Objects.equals(codigo, atleta.codigo);
+        Comeptidor competidor = (competidor) o;
+        return Objects.equals(nome, competidor.nome);
     }
 
     @Override
@@ -36,16 +36,16 @@ public class Atleta {
         return Objects.hashCode(codigo);
     }
 
-    public void cadastraTelefone(Telefone tel){
-        this.telefones.add(tel);
+    public void cadastracidadeestado(cidaddeestado cep){
+        this.cidadeestado.add(cep);
     }
 
-    public String getCodigo(){
-        return this.codigo;
+    public String getnome(){
+        return this.nome;
     }
 
-    public int getIdade(){
-        return this.idade;
+    public String getCasa(){
+        return this.Casa;
     }
 
 }
