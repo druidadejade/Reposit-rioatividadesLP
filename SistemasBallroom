@@ -1,7 +1,13 @@
 
-
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.FileWriter;
+import java.io.IOException;
+import java.util.LinkedList;
+import java.io.FileReader;
 import java.util.List;
 import java.util.Objects;
+import java.util.ArrayList;
 
 public class Competidor {
     private String nome;
@@ -61,14 +67,6 @@ public class CompetidorNaoExisteException extends Exception{
     }
 }
 
-import java.io.BufferedReader;
-import java.io.BufferedWriter;
-import java.io.FileWriter;
-import java.io.IOException;
-import java.util.LinkedList;
-import java.util.List;
-import java.io.FileReader;
-
 public class GravadorDeCompetidor {
 
     public static final String NOME_ARQUIVO_COMPETIDORES_DEFAULT = "competidores.txt";
@@ -127,10 +125,6 @@ public class GravadorDeCompetidor {
 
 
 }
-
-
-import java.util.ArrayList;
-import java.util.List;
 public class MeuSistemaGerenciaDeBalls implements SistemaGerenciaDeBalls {
     private List<Competidor> competidores;
 
@@ -147,7 +141,7 @@ public class MeuSistemaGerenciaDeBalls implements SistemaGerenciaDeBalls {
             throws CompetidorNaoExisteException{
         boolean cadastrou = false;
         for (Competidor a : this.competidores) {
-            if (a.getNome().equals(nomeCompetidor) and a.getCasa().equals(Casa)) {
+            if (a.getNome().equals(nomeCompetidor) && a.getCasa().equals(Casa)) {
                 a.cadastracidadeestado(cep);
                 cadastrou = true;
                 break;
@@ -160,8 +154,6 @@ public class MeuSistemaGerenciaDeBalls implements SistemaGerenciaDeBalls {
 
 
 }
-
-import java.util.List;
 
 /**
  * Sistema para gerenciar competidors de um baile
@@ -177,7 +169,6 @@ public interface SistemaGerenciaDeBalls {
 public void cadastrarCEPDeAtleta(String nomeCompetidor, String Casa, cidadeestadl cep)
             throws CompetidorNaoExisteException;
     
-
 public class cidadeestado {
     private String cidade;
     private String estado;
